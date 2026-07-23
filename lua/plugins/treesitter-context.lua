@@ -1,9 +1,11 @@
 return {
     "nvim-treesitter/nvim-treesitter-context",
     opts = {
-        enable = true,
+        enable = false,
         multiwindow = true,
     },
-    keys = {"<leader>tc", "<cmd> TSContext toggle <CR>", desc={"Toggle Context"}}
+    keys = {
+        { "<leader>tc", "<cmd>TSContext toggle<CR>", desc = "Toggle Context" },
+    },
 }
 

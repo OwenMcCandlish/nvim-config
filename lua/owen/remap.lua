@@ -3,8 +3,8 @@ vim.g.mapleader = " "
 vim.keymap.set("i", "<C-c>", "<NOP>")
 vim.keymap.set("v", "<C-c>", '"+y', {desc="Copy to system clipboard"})
 vim.keymap.set("n", "<leader>s", "<cmd>StripWhitespace<CR>", { desc = "Strip trailing whitespace" })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", {desc="Scroll Up"})
-vim.keymap.set("n", "<C-d>", "<C-d>zz", {desc="Scroll Down"})
+-- vim.keymap.set("n", "<C-u>", "<C-u>zz", {desc="Scroll Up"})
+-- vim.keymap.set("n", "<C-d>", "<C-d>zz", {desc="Scroll Down"})
 
 -- Windows
 opts = {silent = true}

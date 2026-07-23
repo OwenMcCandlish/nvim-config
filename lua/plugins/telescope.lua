@@ -16,11 +16,8 @@ local function smart_grep_string()
     if selection ~= nil and vim.fn.trim(selection) ~= "" then
         require('telescope.builtin').grep_string({ search = selection })
     else
-        -- Otherwise, open grep_string with no default query (normal behavior).
-        vim.keymap.set('n', '<leader>ps', function()
-            require('telescope.builtin').grep_string({ search = vim.fn.input("Grep > ") })
-        end)
-        -- require('telescope.builtin').grep_string()
+        -- Normal mode / no selection: prompt for the search term.
+        require('telescope.builtin').grep_string({ search = vim.fn.input("Grep > ") })
     end
 end
 
@@ -63,19 +60,29 @@ return {
         vim.keymap.set('n', '<leader>pg', builtin.git_files, { desc = 'Find files in git' })
         vim.keymap.set({'n', 'v'}, '<leader>ps', smart_grep_string, { desc = 'Search files for a string' })
 
-        vim.keymap.set('n', '<leader>pws', function()
-            local word = vim.fn.expand("<cword>")
-            builtin.grep_string({ search = word })
-        end)
-        vim.keymap.set('n', '<leader>pWs', function()
-            local word = vim.fn.expand("<cWORD>")
-            builtin.grep_string({ search = word })
-        end)
-        vim.keymap.set('n', '<leader>ph', builtin.help_tags, {})
+        vim.keymap.set('n', '<leader>pws',
+            function()
+                local word = vim.fn.expand("<cword>")
+                builtin.grep_string({ search = word })
+            end,
+            { desc = 'Grep string under cursor' }
+        )
+        vim.keymap.set('n', '<leader>pWs',
+            function()
+                local word = vim.fn.expand("<cWORD>")
+                builtin.grep_string({ search = word })
+            end,
+            { desc = 'Grep string under cursor'}
+        )
+        vim.keymap.set('n', '<leader>ph', builtin.help_tags, { desc = "Search nvim help manual" })
 
+        -- Reopen the last picker with its previous query and cursor position
+        vim.keymap.set('n', '<leader>pr', builtin.resume, { desc = 'Resume last picker' })
+
+        -- Fuzzy-search lines within the current buffer
+        vim.keymap.set('n', '<leader>p/', builtin.current_buffer_fuzzy_find, { desc = 'Search in current file' })
 
         require('telescope').load_extension('fzf')
     end
-
 }
 

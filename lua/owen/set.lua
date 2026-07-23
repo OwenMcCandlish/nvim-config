@@ -1,8 +1,9 @@
 -- Used to set settings
 
 -- General Config
-vim.o.fileencoding = "utf-8" -- make sure that encoding is always utf-8
+-- vim.o.fileencoding = "utf-8" -- make sure that encoding is always utf-8
 vim.wo.number = true         -- Add line numbers
+vim.wo.relativenumber = true -- Add relative line numbers
 vim.o.wrap = false
 
 -- TAB == 4 spaces

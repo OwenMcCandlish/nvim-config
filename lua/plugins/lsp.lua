@@ -89,8 +89,6 @@ return {
 
                 -- go to implementation
                 opts.desc = "Go to implementation (Telescope)"
-                keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<CR>", opts)
-                opts.desc = "Go to implementation"
                 keymap.set("n", "gI", "<cmd>Telescope lsp_implementations<CR>", opts)
 
                 -- reference search
@@ -98,8 +96,19 @@ return {
                 keymap.set("n", "gr", "<cmd>Telescope lsp_references<CR>", opts)
 
                 -- show diagnositcs mux thing
+                -- opts.desc = "Show hover"
+                -- float_menu_mux("K", opts)
+                --
+                -- K: LSP hover
                 opts.desc = "Show hover"
-                float_menu_mux("K", opts)
+                keymap.set("n", "K", function() vim.lsp.buf.hover({ border = "rounded" }) end, opts)
+
+                -- <leader>k: Show diagnostics for the current line
+                opts.desc = "Show line diagnostics"
+                keymap.set("n", "<leader>k", function()
+                    vim.diagnostic.open_float({ border = "rounded", focusable = false })
+                end, opts)
+
 
                 -- show code actions
                 opts.desc = "Show code actions"
