@@ -1,10 +1,26 @@
 #!/usr/bin/bash
 
-# Install nvim
-mkdir -p ~/.local/bin
-# curl -sLo ~/.local/bin/nvim https://github.com/neovim/neovim-releases/releases/latest/download/nvim-linux-x86_64.appimage
-curl -sLo ~/.local/bin/nvim https://github.com/neovim/neovim-releases/releases/download/v0.11.7/nvim-linux-x86_64.appimage
-chmod u+x ~/.local/bin/nvim
+# The maintained nvim-treesitter branch requires tree-sitter-cli 0.26.1+.
+TREE_SITTER_MIN_VERSION="0.26.1"
+TREE_SITTER_VERSION="$(tree-sitter --version 2>/dev/null | awk '{ print $2 }')"
+if [[ -z "$TREE_SITTER_VERSION" ]] \
+    || [[ "$(printf '%s\n' "$TREE_SITTER_MIN_VERSION" "$TREE_SITTER_VERSION" | sort -V | head -n 1)" != "$TREE_SITTER_MIN_VERSION" ]]; then
+    echo "tree-sitter-cli ${TREE_SITTER_MIN_VERSION} or newer is required." >&2
+    echo "On CachyOS/Arch, install it with: sudo pacman -S tree-sitter-cli" >&2
+    exit 1
+fi
+
+# Install nvim from the tarball so the executable does not depend on FUSE.
+NVIM_VERSION="0.12.5"
+NVIM_ARCHIVE="/tmp/nvim-linux-x86_64-${NVIM_VERSION}.tar.gz"
+NVIM_INSTALL_DIR="$HOME/.local/lib/nvim-${NVIM_VERSION}"
+
+mkdir -p "$HOME/.local/bin" "$NVIM_INSTALL_DIR"
+curl -fsSLo "$NVIM_ARCHIVE" \
+    "https://github.com/neovim/neovim-releases/releases/download/v${NVIM_VERSION}/nvim-linux-x86_64.tar.gz"
+tar -xzf "$NVIM_ARCHIVE" -C "$NVIM_INSTALL_DIR" --strip-components=1
+ln -sfn "$NVIM_INSTALL_DIR/bin/nvim" "$HOME/.local/bin/nvim"
+rm -f "$NVIM_ARCHIVE"
 
 # Check internet connectivity
 _has_internet() {

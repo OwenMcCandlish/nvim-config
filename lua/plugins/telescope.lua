@@ -75,6 +75,8 @@ return {
             { desc = 'Grep string under cursor'}
         )
         vim.keymap.set('n', '<leader>ph', builtin.help_tags, { desc = "Search nvim help manual" })
+        vim.keymap.set('n', '<leader>po', builtin.lsp_document_symbols, { desc = 'Find symbols in current file' })
+        vim.keymap.set('n', '<leader>pO', builtin.lsp_dynamic_workspace_symbols, { desc = 'Find symbols in workspace' })
 
         -- Reopen the last picker with its previous query and cursor position
         vim.keymap.set('n', '<leader>pr', builtin.resume, { desc = 'Resume last picker' })

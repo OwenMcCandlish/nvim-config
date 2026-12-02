@@ -7,6 +7,7 @@ return {
     ---@module 'render-markdown'
     ---@type render.md.UserConfig
     opts = {
+        enabled = false,
         anti_conceal = { enabled = false },
     },
     keys = {

@@ -25,13 +25,9 @@ vim.keymap.set('n', '<leader>ti', function()
 end, { desc = 'Toggle Inlay Hints' })
 -- Toggle Diagnostics
 vim.keymap.set('n', '<leader>td', function()
-    if vim.diagnostic.is_enabled() then
-        vim.diagnostic.disable()
-        print("Diagnostics Disabled")
-    else
-        vim.diagnostic.enable()
-        print("Diagnostics Enabled")
-    end
+    local enabled = vim.diagnostic.is_enabled()
+    vim.diagnostic.enable(not enabled)
+    print(enabled and "Diagnostics Disabled" or "Diagnostics Enabled")
 end, { desc = 'Toggle Diagnostics' })
 
 -- Close any window with esc
