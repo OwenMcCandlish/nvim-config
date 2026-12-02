@@ -24,13 +24,6 @@ return {
             treesitter.setup({})
             treesitter.install(parsers)
 
-            vim.opt.fillchars:append({
-                foldopen = "▼",
-                foldclose = "▶",
-                foldsep = "│",
-                foldinner = "│",
-            })
-
             -- Start highlighting and folding for filetypes with an installed parser.
             vim.api.nvim_create_autocmd("FileType", {
                 callback = function(args)
@@ -39,7 +32,7 @@ return {
                         vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
                         vim.opt_local.foldlevel = 99
                         vim.opt_local.foldtext = ""
-                        vim.opt_local.foldcolumn = "auto:1"
+                        vim.opt_local.foldcolumn = "0"
                     end
                 end,
             })
