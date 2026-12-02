@@ -65,25 +65,16 @@ return {
         vim.api.nvim_create_autocmd("LspAttach", {
             callback = function(ev)
                 local opts = {buffer = ev.buf, silent = true}
-                local builtin = require("telescope.builtin")
 
-                -- go to definition
-                opts.desc = "Go to definition (Telescope)"
-                keymap.set("n", "gd", "<cmd>Telescope lsp_definitions<CR>", opts)
+                -- go to definition and declaration
+                opts.desc = "Go to definition"
+                keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 
-                opts.desc = "Go to definition in new vertical split (Telescope)"
-                keymap.set("n", "gDl", function()
-                    builtin.lsp_definitions({jump_type = "vsplit"})
-                end, opts)
+                opts.desc = "Go to declaration"
+                keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
 
-                opts.desc = "Go to definition in new horizontal split (Telescope)"
-                keymap.set("n", "gDj", function()
-                    builtin.lsp_definitions({jump_type = "split"})
-                end, opts)
-
-                -- go to declaration
-                opts.desc = "Go to declaration (Telescope)"
-                keymap.set("n", "gf", vim.lsp.buf.declaration, opts)
+                opts.desc = "Go to type definition (Telescope)"
+                keymap.set("n", "gf", "<cmd>Telescope lsp_type_definitions<CR>", opts)
                 opts.desc = "Go to declaration"
                 keymap.set("n", "gF", vim.lsp.buf.declaration, opts)
 
