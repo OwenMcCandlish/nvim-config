@@ -49,6 +49,21 @@ else
     mv lazygit ~/.local/bin/
 fi
 
+# Install tuicr into the same user-local bin directory as nvim and lazygit.
+if _has_internet; then
+    TUICR_INSTALL_SCRIPT="$(mktemp)"
+    if curl -fsSL https://tuicr.dev/install.sh -o "$TUICR_INSTALL_SCRIPT" \
+        && TUICR_INSTALL_DIR="$HOME/.local/bin" TUICR_INSTALL_YES=1 sh "$TUICR_INSTALL_SCRIPT"; then
+        rm -f "$TUICR_INSTALL_SCRIPT"
+    else
+        rm -f "$TUICR_INSTALL_SCRIPT"
+        echo "Failed to install tuicr." >&2
+        exit 1
+    fi
+else
+    echo "No internet, skipping tuicr installation."
+fi
+
 # Install ripgrep
 if _has_internet; then
     echo "Downloading latest ripgrep from GitHub..."
@@ -71,6 +86,28 @@ else
     tar xf ./archive/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz
     mv ripgrep-15.1.0-x86_64-unknown-linux-musl/rg ~/.local/bin/
     rm -rf ripgrep-15.1.0-x86_64-unknown-linux-musl
+fi
+
+# Install fd from the official static Linux release.
+if _has_internet; then
+    echo "Downloading latest fd from GitHub..."
+    FD_VERSION=$(curl -fsSI "https://github.com/sharkdp/fd/releases/latest" \
+        | grep -i '^location:' | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+    FD_TEMP="$(mktemp -d)"
+    if [[ -n "$FD_VERSION" ]] \
+        && curl -fsSLo "$FD_TEMP/fd.tar.gz" \
+            "https://github.com/sharkdp/fd/releases/download/v${FD_VERSION}/fd-v${FD_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
+        && tar -xzf "$FD_TEMP/fd.tar.gz" -C "$FD_TEMP" --strip-components=1 \
+            "fd-v${FD_VERSION}-x86_64-unknown-linux-musl/fd" \
+        && install -m 755 "$FD_TEMP/fd" "$HOME/.local/bin/fd"; then
+        rm -rf "$FD_TEMP"
+    else
+        rm -rf "$FD_TEMP"
+        echo "Failed to install fd." >&2
+        exit 1
+    fi
+else
+    echo "No internet, skipping fd installation."
 fi
 
 # Configure PATH

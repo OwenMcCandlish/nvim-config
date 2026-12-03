@@ -1,3 +1,12 @@
+local function open_lazygit()
+    Snacks.lazygit({
+        env = {
+            NVIM = vim.v.servername,
+            LG_NVIM_SOURCE_WIN = tostring(vim.api.nvim_get_current_win()),
+        },
+    })
+end
+
 return {
     "folke/snacks.nvim",
     lazy = false,
@@ -5,6 +14,9 @@ return {
     opts = {
         lazygit = {
             enable = true,
+            theme = {
+                activeBorderColor = { fg = "WarningMsg", bold = true },
+            },
         },
         win = {
             keys = {
@@ -23,7 +35,7 @@ return {
         },
     },
     keys = {
-        { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
-        { "<leader>gb", function() Snacks.git.blame_line() end, desc = "Git Blame Line" },
+        { ";g", open_lazygit, desc = "Lazygit" },
+        { ";b", function() Snacks.git.blame_line() end, desc = "Git Blame Line" },
     }
 }
